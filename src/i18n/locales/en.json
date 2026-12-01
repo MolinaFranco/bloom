@@ -29,7 +29,10 @@
 			"remove": "Remove {{name}}",
 			"doNotDisturb": "Do Not Disturb settings",
 			"energySaver": "Energy Saver settings",
-			"nightLight": "Night light"
+			"nightLight": "Night light",
+			"darkMode": "Dark mode",
+			"micMute": "Mute microphone",
+			"keepAwake": "Keep awake"
 		},
 		"title": "Settings",
 		"closeTitle": "Close Settings",
@@ -284,7 +287,10 @@
 			"restartBloom": "Restart Bloom",
 			"volume": "Volume",
 			"brightness": "Brightness",
-			"nightLight": "Night light: {{state}}"
+			"nightLight": "Night light: {{state}}",
+			"darkMode": "Dark mode: {{state}}",
+			"micMute": "Mute microphone: {{state}}",
+			"keepAwake": "Keep awake: {{state}}"
 		}
 	},
 	"weather": {

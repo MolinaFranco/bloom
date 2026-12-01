@@ -9,7 +9,10 @@ export const COMMAND_BUTTONS = [
 	"notification-center",
 	"bloom-settings",
 	"restart-bloom",
-	"night-light"
+	"night-light",
+	"dark-mode",
+	"mic-mute",
+	"keep-awake"
 ] as const;
 
 export type CommandButtonId = (typeof COMMAND_BUTTONS)[number];
@@ -41,7 +44,10 @@ export function serializeCommandButtons(ids: readonly CommandButtonId[]): string
 
 /** Buttons that switch a Windows state on and off in place. */
 export const COMMAND_TOGGLES = {
-	"night-light": { get: "get_night_light", set: "set_night_light" }
+	"night-light": { get: "get_night_light", set: "set_night_light" },
+	"dark-mode": { get: "get_dark_mode", set: "set_dark_mode" },
+	"mic-mute": { get: "get_mic_mute", set: "set_mic_mute" },
+	"keep-awake": { get: "get_keep_awake", set: "set_keep_awake" }
 } as const satisfies Partial<Record<CommandButtonId, { get: string; set: string }>>;
 
 export type CommandToggleId = keyof typeof COMMAND_TOGGLES;

@@ -51,6 +51,9 @@ This page is generated from the [current English catalog](../src/i18n/locales/en
 | `settings.commandButtons.doNotDisturb` | Do Not Disturb settings |
 | `settings.commandButtons.energySaver` | Energy Saver settings |
 | `settings.commandButtons.nightLight` | Night light |
+| `settings.commandButtons.darkMode` | Dark mode |
+| `settings.commandButtons.micMute` | Mute microphone |
+| `settings.commandButtons.keepAwake` | Keep awake |
 
 ## Settings
 
@@ -367,6 +370,9 @@ This page is generated from the [current English catalog](../src/i18n/locales/en
 | `notch.commandCenter.volume` | Volume |
 | `notch.commandCenter.brightness` | Brightness |
 | `notch.commandCenter.nightLight` | Night light: {{state}} |
+| `notch.commandCenter.darkMode` | Dark mode: {{state}} |
+| `notch.commandCenter.micMute` | Mute microphone: {{state}} |
+| `notch.commandCenter.keepAwake` | Keep awake: {{state}} |
 
 ## Weather → Conditions
 

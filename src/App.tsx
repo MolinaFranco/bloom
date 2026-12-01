@@ -77,7 +77,10 @@ import {
 	SunDim,
 	SunMedium,
 	Sun,
-	SunMoon
+	SunMoon,
+	Contrast,
+	MicOff,
+	Coffee
 } from "lucide-react";
 
 /**
@@ -3222,6 +3225,24 @@ function App() {
 				return button(
 					t("notch.commandCenter.nightLight", { state: onOff(!!on) }),
 					<SunMoon size={16} strokeWidth={2.5} />,
+					() => toggleCommand(id)
+				);
+			case "dark-mode":
+				return button(
+					t("notch.commandCenter.darkMode", { state: onOff(!!on) }),
+					<Contrast size={16} strokeWidth={2.5} />,
+					() => toggleCommand(id)
+				);
+			case "mic-mute":
+				return button(
+					t("notch.commandCenter.micMute", { state: onOff(!!on) }),
+					<MicOff size={16} strokeWidth={2.5} />,
+					() => toggleCommand(id)
+				);
+			case "keep-awake":
+				return button(
+					t("notch.commandCenter.keepAwake", { state: onOff(!!on) }),
+					<Coffee size={16} strokeWidth={2.5} />,
 					() => toggleCommand(id)
 				);
 		}

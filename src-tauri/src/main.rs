@@ -11,6 +11,7 @@ mod i18n;
 mod jack;
 mod night_light;
 mod onboarding;
+mod quick_toggles;
 mod services;
 mod settings_window;
 mod shelf;
@@ -211,6 +212,12 @@ fn main() {
             battery::get_battery_details,
             night_light::get_night_light,
             night_light::set_night_light,
+            quick_toggles::get_dark_mode,
+            quick_toggles::set_dark_mode,
+            quick_toggles::get_mic_mute,
+            quick_toggles::set_mic_mute,
+            quick_toggles::get_keep_awake,
+            quick_toggles::set_keep_awake,
             get_system_accent_color,
             get_cpu_usage,
             get_ram_usage,
