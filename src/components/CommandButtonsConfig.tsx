@@ -13,7 +13,10 @@ import {
 	Bell,
 	ChevronLeft,
 	ChevronRight,
+	Coffee,
+	Contrast,
 	LayoutGrid,
+	MicOff,
 	Moon,
 	Plus,
 	RotateCw,
@@ -32,7 +35,10 @@ const BUTTON_DEFS: Record<CommandButtonId, { labelKey: string; icon: LucideIcon 
 	"notification-center": { labelKey: "notch.commandCenter.notificationCenter", icon: Bell },
 	"bloom-settings": { labelKey: "notch.commandCenter.bloomSettings", icon: Settings },
 	"restart-bloom": { labelKey: "notch.commandCenter.restartBloom", icon: RotateCw },
-	"night-light": { labelKey: "settings.commandButtons.nightLight", icon: SunMoon }
+	"night-light": { labelKey: "settings.commandButtons.nightLight", icon: SunMoon },
+	"dark-mode": { labelKey: "settings.commandButtons.darkMode", icon: Contrast },
+	"mic-mute": { labelKey: "settings.commandButtons.micMute", icon: MicOff },
+	"keep-awake": { labelKey: "settings.commandButtons.keepAwake", icon: Coffee }
 };
 
 interface PlacedButtonProps {
