@@ -355,7 +355,8 @@
 			"shelfIsFullAddedRoomOfValue2Items": "Shelf is full — added {{room}} of {{value2}} items",
 			"copiedToClipboard": "Copied to clipboard",
 			"fileNoLongerExistsRemovedFromShelf": "File no longer exists — removed from shelf",
-			"couldnTOpenTheFile": "Couldn't open the file"
+			"couldnTOpenTheFile": "Couldn't open the file",
+			"soundDevices": "Sound output and input"
 		},
 		"bluetoothPanel": {
 			"type": "Type ",
@@ -469,6 +470,16 @@
 			"couldnTFinishSetupPleaseTryAgainValue1": "Couldn't finish setup. Please try again. {{value1}}",
 			"couldnTChangeAppearancePleaseTryAgainValue1": "Couldn't change appearance. Please try again. {{value1}}",
 			"couldnTFinishSavingPleaseTryAgainValue1": "Couldn't finish saving. Please try again. {{value1}}"
+		},
+		"soundPanel": {
+			"title": "Sound",
+			"output": "Output",
+			"input": "Input",
+			"inUse": "In use",
+			"couldNotSwitch": "Couldn't switch to this device",
+			"noOutputs": "No output devices",
+			"noInputs": "No input devices",
+			"moreSoundSettings": "More sound settings"
 		},
 		"wifiPanel": {
 			"thisNetworkNeedsASignInWindowsHandles": "This network needs a sign-in Windows handles.",

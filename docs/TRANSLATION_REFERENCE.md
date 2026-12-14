@@ -444,6 +444,7 @@ This page is generated from the [current English catalog](../src/i18n/locales/en
 | `ui.app.copiedToClipboard` | Copied to clipboard |
 | `ui.app.fileNoLongerExistsRemovedFromShelf` | File no longer exists — removed from shelf |
 | `ui.app.couldnTOpenTheFile` | Couldn't open the file |
+| `ui.app.soundDevices` | Sound output and input |
 
 ## Bluetooth panel
 
@@ -569,6 +570,19 @@ This page is generated from the [current English catalog](../src/i18n/locales/en
 | `ui.onboarding.couldnTFinishSetupPleaseTryAgainValue1` | Couldn't finish setup. Please try again. {{value1}} |
 | `ui.onboarding.couldnTChangeAppearancePleaseTryAgainValue1` | Couldn't change appearance. Please try again. {{value1}} |
 | `ui.onboarding.couldnTFinishSavingPleaseTryAgainValue1` | Couldn't finish saving. Please try again. {{value1}} |
+
+## Sound Panel
+
+| Reference key | English text |
+| --- | --- |
+| `ui.soundPanel.title` | Sound |
+| `ui.soundPanel.output` | Output |
+| `ui.soundPanel.input` | Input |
+| `ui.soundPanel.inUse` | In use |
+| `ui.soundPanel.couldNotSwitch` | Couldn't switch to this device |
+| `ui.soundPanel.noOutputs` | No output devices |
+| `ui.soundPanel.noInputs` | No input devices |
+| `ui.soundPanel.moreSoundSettings` | More sound settings |
 
 ## Wi-Fi panel
 

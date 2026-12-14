@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod agent_alerts;
+mod audio_devices;
 mod battery;
 mod bluetooth;
 mod buds;
@@ -211,6 +212,8 @@ fn main() {
             battery::get_battery_details,
             night_light::get_night_light,
             night_light::set_night_light,
+            audio_devices::list_audio_devices,
+            audio_devices::set_default_audio_device,
             get_system_accent_color,
             get_cpu_usage,
             get_ram_usage,
