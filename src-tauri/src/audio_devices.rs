@@ -136,6 +136,15 @@ mod policy_config {
         fn SetDefaultEndpoint(&self, device: PCWSTR, role: ERole) -> HRESULT;
         fn SetEndpointVisibility(&self, device: PCWSTR, visible: i32) -> HRESULT;
     }
+
+    /// Makes `device` the default endpoint for `role`.
+    pub unsafe fn set_default_endpoint(
+        policy: &IPolicyConfig,
+        device: PCWSTR,
+        role: ERole,
+    ) -> windows::core::Result<()> {
+        policy.SetDefaultEndpoint(device, role).ok()
+    }
 }
 
 /// Runs `f` on a blocking thread with COM initialized, and balances it.
@@ -254,9 +263,7 @@ pub async fn set_default_audio_device(id: String) -> Result<(), String> {
                 .map_err(|e| e.to_string())?;
         let wide = HSTRING::from(id.as_str());
         for role in [eConsole, eMultimedia, eCommunications] {
-            policy
-                .SetDefaultEndpoint(PCWSTR(wide.as_ptr()), role)
-                .ok()
+            policy_config::set_default_endpoint(&policy, PCWSTR(wide.as_ptr()), role)
                 .map_err(|e| e.to_string())?;
         }
         Ok(())
