@@ -44,6 +44,7 @@ import { EdgeSurface } from "./components/EdgeSurface";
 import { ShelfTypeIcon } from "./components/ShelfTypeIcon";
 import { WifiPanel } from "./components/WifiPanel";
 import { BluetoothPanel } from "./components/BluetoothPanel";
+import { SoundPanel } from "./components/SoundPanel";
 import { DeviceArt, DeviceArtDefs } from "./devices/DeviceArt";
 import { deviceArtFor } from "./devices/deviceArtFor";
 import { deviceLookFor } from "./devices/deviceLooks";
@@ -463,6 +464,7 @@ type BloomMode =
 	| "shelf"
 	| "wifi"
 	| "bluetooth"
+	| "sound"
 	| "devices"
 	| "device";
 
@@ -1718,6 +1720,7 @@ function App() {
 			prev === "shelf" ||
 			prev === "wifi" ||
 			prev === "bluetooth" ||
+			prev === "sound" ||
 			prev === "devices"
 				? restingModeRef.current
 				: prev
@@ -2952,6 +2955,13 @@ function App() {
 		}
 	}, []);
 
+	// Right-click on the volume row opens the sound view, like its › button.
+	const handleVolumeRightClick = useCallback((e: React.MouseEvent) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setBloomMode("sound");
+	}, []);
+
 	// Right-click opens the tile's own view, the same as its › button.
 	const handleWifiRightClick = useCallback((e: React.MouseEvent) => {
 		e.preventDefault();
@@ -3256,7 +3266,8 @@ function App() {
 		if (isCalendarMode) return 480;
 		if (bloomMode === "shelf") return 380;
 		if (bloomMode === "command-center" && isOpen) return COMMAND_CENTER_WIDTH;
-		if (bloomMode === "wifi" || bloomMode === "bluetooth") return COMMAND_CENTER_WIDTH;
+		if (bloomMode === "wifi" || bloomMode === "bluetooth" || bloomMode === "sound")
+			return COMMAND_CENTER_WIDTH;
 		if (bloomMode === "devices") return 350;
 		if (showMusicOnStatusHover) {
 			return 170 + (settingsVisualizerEnabled ? 30 : 0);
@@ -3302,7 +3313,7 @@ function App() {
 		if (bloomMode === "devices") {
 			return devicesPanelHeight;
 		}
-		if (bloomMode === "wifi" || bloomMode === "bluetooth") return 300;
+		if (bloomMode === "wifi" || bloomMode === "bluetooth" || bloomMode === "sound") return 300;
 		if (bloomMode === "status") return 36;
 		if (isMusicMode && isOpen) {
 			const hasProgressBar = (mediaInfo.duration_ms ?? 0) > 0;
@@ -4075,6 +4086,21 @@ function App() {
 									)}
 								</AnimatePresence>
 
+								{/* Sound outputs and inputs, opened from the volume row */}
+								<AnimatePresence>
+									{bloomMode === "sound" && (
+										<motion.div
+											key="sound-view"
+											initial={{ opacity: 0 }}
+											animate={{ opacity: 1 }}
+											exit={{ opacity: 0, filter: "blur(4px)", transition: { duration: 0.1 } }}
+											transition={{ type: "spring", stiffness: 400, damping: 30 }}
+										>
+											<SoundPanel onBack={() => setBloomMode("command-center")} />
+										</motion.div>
+									)}
+								</AnimatePresence>
+
 								{/* Connected devices: everything connected, with its battery, by priority */}
 								<AnimatePresence>
 									{bloomMode === "devices" && (
@@ -4250,7 +4276,10 @@ function App() {
 											{/* Classic Sliders Area */}
 											<div className="cc-classic-sliders-area">
 												{/* Volume Slider */}
-												<div className="cc-classic-slider-row">
+												<div
+													className="cc-classic-slider-row"
+													onContextMenu={handleVolumeRightClick}
+												>
 													<div className="cc-classic-slider-label">
 														<button
 															type="button"
@@ -4293,6 +4322,18 @@ function App() {
 													<span className="cc-classic-percentage">
 														{Math.round(displayVolume * 100)}%
 													</span>
+													<button
+														type="button"
+														className="cc-pill-more cc-slider-more"
+														aria-label={t("ui.app.soundDevices")}
+														title={t("ui.app.soundDevices")}
+														onClick={(e) => {
+															e.stopPropagation();
+															setBloomMode("sound");
+														}}
+													>
+														<ChevronRight />
+													</button>
 												</div>
 
 												{/* Brightness Slider */}
@@ -4337,6 +4378,8 @@ function App() {
 														/>
 													</div>
 													<span className="cc-classic-percentage">{currentBrightness}%</span>
+													{/* Keeps both tracks the same length as the volume row's › */}
+													<span className="cc-slider-more" aria-hidden="true" />
 												</div>
 											</div>
 										</motion.div>

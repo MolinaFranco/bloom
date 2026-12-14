@@ -2616,3 +2616,11 @@ img {
 	font-size: 11px;
 	opacity: 0.6;
 }
+
+/* The volume row's › (opens the sound view), and the brightness row's matching gap. */
+.cc-slider-more {
+	margin-left: -4px;
+	width: 18px;
+	height: 18px;
+	flex: none;
+}

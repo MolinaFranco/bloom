@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod agent_alerts;
+mod audio_devices;
 mod battery;
 mod bluetooth;
 mod buds;
@@ -218,6 +219,8 @@ fn main() {
             quick_toggles::set_mic_mute,
             quick_toggles::get_keep_awake,
             quick_toggles::set_keep_awake,
+            audio_devices::list_audio_devices,
+            audio_devices::set_default_audio_device,
             get_system_accent_color,
             get_cpu_usage,
             get_ram_usage,
